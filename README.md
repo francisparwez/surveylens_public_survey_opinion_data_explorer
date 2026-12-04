@@ -28,6 +28,12 @@ The project concludes with an interactive Streamlit dashboard that allows users 
 
 The dataset contains demographic and employment-related information used to investigate whether an individual's annual income exceeds $50,000.
 
+**Dataset Dimensions:**
+
+- Total Records: 32,561
+- Total Columns: 15
+- Target Variable: `income`
+
 ## 🛠️ Technologies & Tools
 
 - Python
@@ -45,7 +51,16 @@ The dataset contains demographic and employment-related information used to inve
 
 ### Week 1 – Explore a Survey Dataset
 
-- Load and inspect the dataset using Pandas.
+**Completed:**
+
+- Imported Pandas, NumPy, Matplotlib and Seaborn.
+- Configured Pandas display settings and Seaborn visualisation theme.
+- Defined column names for the headerless Adult Census Income dataset.
+- Loaded the dataset using `pd.read_csv()`.
+- Verified the dataset dimensions using `.shape`.
+
+**Upcoming:**
+
 - Examine data types and descriptive statistics.
 - Analyse categorical variables using `value_counts()` and `groupby()`.
 - Identify missing values.
@@ -90,9 +105,31 @@ The dataset contains demographic and employment-related information used to inve
 
 ## 📈 Project Status
 
-**Current Status:** Week 1 – Explore a Survey Dataset
+**Current Status:** Week 1 – Explore a Survey Dataset (Dataset Loading Completed)
+
+The dataset has been successfully loaded and its dimensions verified. Exploratory inspection, statistical analysis and visualisation are the next tasks.
 
 This repository will be updated progressively as each internship milestone is completed.
+
+## Project Structure
+
+```
+surveylens_public_survey_opinion_data_explorer/
+├── app
+├── data
+│   ├── processed
+│   └── raw
+│       └── adult.data
+├── models
+├── notebooks
+│   └── 01_exploratory_data_analysis.ipynb
+├── reports
+│   └── figures
+├── src
+│   └── __init__.py
+├── README.md
+└── requirements.txt
+```
 
 ## 👨‍💻 Author
 
