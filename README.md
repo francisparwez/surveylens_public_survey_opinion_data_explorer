@@ -67,7 +67,10 @@ The dataset contains demographic and employment-related information used to inve
 - Analysed categorical distributions using `value_counts()`.
 - Investigated missing values using `isnull().sum()` and identified unknown values represented by `?`.
 - Calculated missing-value counts and percentages.
-- Created and saved three visualisations using Seaborn and Matplotlib.
+- Created and saved three visualisations using Seaborn and Matplotlib: income distribution, top 10 education categories and age distribution.
+- Compared average age and working hours across income categories using `groupby()`.
+- Created an education-versus-income frequency table using `pd.crosstab()`.
+- Visualised the education and income relationship using a heatmap.
 - Documented initial findings and observations.
 
 **Initial Findings:**
@@ -92,12 +95,9 @@ The dataset contains demographic and employment-related information used to inve
 
 ![Age Distribution](plots/03_age_distribution.png)
 
-**Upcoming:**
+#### 4. Education Level vs Income Distribution
 
-- Explore relationships between demographic variables and income.
-- Compare income across education, age and working hours.
-- Perform additional grouped statistical analysis.
-- Document further observations.
+![Education Level vs Income Distribution](plots/04_education_income_heatmap.png)
 
 ### Week 2 – Clean Responses and Engineer Features
 
@@ -137,11 +137,9 @@ The dataset contains demographic and employment-related information used to inve
 
 ## 📈 Project Status
 
-**Current Status:** Week 1 – Explore a Survey Dataset (Initial EDA Completed)
+**Current Status:** Week 1 – Explore a Survey Dataset (Completed)
 
-Dataset loading, initial inspection, categorical analysis, missing-value investigation, three visualisations and initial findings have been completed.
-
-Further analysis of relationships between demographic variables and income remains part of Week 1.
+Dataset loading, initial inspection, categorical analysis, missing-value investigation, four visualisations, grouped statistical comparisons, education-versus-income analysis and initial findings have been completed.
 
 This repository will be updated progressively as each internship milestone is completed.
 
@@ -160,7 +158,8 @@ surveylens_public_survey_opinion_data_explorer/
 ├── plots/
 │   ├── 01_income_distribution.png
 │   ├── 02_education_distribution.png
-│   └── 03_age_distribution.png
+│   ├── 03_age_distribution.png
+│   └── 04_education_income_heatmap.png
 ├── reports/
 │   └── figures/
 ├── src/
