@@ -32,6 +32,8 @@ The dataset contains demographic and employment-related information used to inve
 
 - Total Records: 32,561
 - Total Columns: 15
+- Numerical Columns: 6
+- Categorical Columns: 9
 - Target Variable: `income`
 
 ## 🛠️ Technologies & Tools
@@ -57,15 +59,45 @@ The dataset contains demographic and employment-related information used to inve
 - Configured Pandas display settings and Seaborn visualisation theme.
 - Defined column names for the headerless Adult Census Income dataset.
 - Loaded the dataset using `pd.read_csv()`.
-- Verified the dataset dimensions using `.shape`.
+- Verified dataset dimensions using `.shape`.
+- Inspected the first five records using `df.head()`.
+- Examined column data types, non-null counts and memory usage using `df.info()`.
+- Generated numerical descriptive statistics using `df.describe()`.
+- Identified categorical columns using `select_dtypes()`.
+- Analysed categorical distributions using `value_counts()`.
+- Investigated missing values using `isnull().sum()` and identified unknown values represented by `?`.
+- Calculated missing-value counts and percentages.
+- Created and saved three visualisations using Seaborn and Matplotlib.
+- Documented initial findings and observations.
+
+**Initial Findings:**
+
+- 75.92% of individuals belong to the `<=50K` income category, while 24.08% belong to the `>50K` category.
+- `HS-grad` is the most frequently occurring education category.
+- The average age is approximately 38.58 years, with a median of 37 years.
+- The `workclass`, `occupation`, and `native_country` columns contain unknown values represented by `?`.
+- Standard Pandas null-value checks return zero, highlighting the need to investigate non-standard missing-value representations.
+
+**Visualisations:**
+
+#### 1. Income Distribution
+
+![Income Distribution](plots/01_income_distribution.png)
+
+#### 2. Education Distribution
+
+![Education Distribution](plots/02_education_distribution.png)
+
+#### 3. Age Distribution
+
+![Age Distribution](plots/03_age_distribution.png)
 
 **Upcoming:**
 
-- Examine data types and descriptive statistics.
-- Analyse categorical variables using `value_counts()` and `groupby()`.
-- Identify missing values.
-- Create summary tables and bar charts.
-- Document initial findings.
+- Explore relationships between demographic variables and income.
+- Compare income across education, age and working hours.
+- Perform additional grouped statistical analysis.
+- Document further observations.
 
 ### Week 2 – Clean Responses and Engineer Features
 
@@ -105,27 +137,33 @@ The dataset contains demographic and employment-related information used to inve
 
 ## 📈 Project Status
 
-**Current Status:** Week 1 – Explore a Survey Dataset (Dataset Loading Completed)
+**Current Status:** Week 1 – Explore a Survey Dataset (Initial EDA Completed)
 
-The dataset has been successfully loaded and its dimensions verified. Exploratory inspection, statistical analysis and visualisation are the next tasks.
+Dataset loading, initial inspection, categorical analysis, missing-value investigation, three visualisations and initial findings have been completed.
+
+Further analysis of relationships between demographic variables and income remains part of Week 1.
 
 This repository will be updated progressively as each internship milestone is completed.
 
 ## Project Structure
 
-```
+```text
 surveylens_public_survey_opinion_data_explorer/
-├── app
-├── data
-│   ├── processed
-│   └── raw
+├── app/
+├── data/
+│   ├── processed/
+│   └── raw/
 │       └── adult.data
-├── models
-├── notebooks
+├── models/
+├── notebooks/
 │   └── 01_exploratory_data_analysis.ipynb
-├── reports
-│   └── figures
-├── src
+├── plots/
+│   ├── 01_income_distribution.png
+│   ├── 02_education_distribution.png
+│   └── 03_age_distribution.png
+├── reports/
+│   └── figures/
+├── src/
 │   └── __init__.py
 ├── README.md
 └── requirements.txt
