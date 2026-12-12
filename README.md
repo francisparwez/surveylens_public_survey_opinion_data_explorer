@@ -67,7 +67,7 @@ The dataset contains demographic and employment-related information used to inve
 - Analysed categorical distributions using `value_counts()`.
 - Investigated missing values using `isnull().sum()` and identified unknown values represented by `?`.
 - Calculated missing-value counts and percentages.
-- Created and saved three visualisations using Seaborn and Matplotlib: income distribution, top 10 education categories and age distribution.
+- Created and saved four visualisations using Seaborn and Matplotlib: income distribution, top 10 education categories, age distribution and an education-versus-income heatmap.
 - Compared average age and working hours across income categories using `groupby()`.
 - Created an education-versus-income frequency table using `pd.crosstab()`.
 - Visualised the education and income relationship using a heatmap.
@@ -101,11 +101,33 @@ The dataset contains demographic and employment-related information used to inve
 
 ### Week 2 – Clean Responses and Engineer Features
 
-- Standardise inconsistent categorical values.
-- Handle missing values using a documented strategy.
-- Create meaningful grouped or bucketed features.
-- Convert categorical variables using `pandas.get_dummies()`.
-- Compare the dataset before and after cleaning.
+**Completed:**
+
+- Inspected categorical columns and their unique values to identify inconsistent labels.
+- Created a reusable `clean_categories(df)` function to remove leading/trailing whitespace, convert categorical text to lowercase and standardise selected country-name variations using a mapping dictionary.
+- Verified categorical standardisation and confirmed that the mapped country-name variations no longer remained.
+- Replaced non-standard missing-value markers (`?`) with `NaN`.
+- Handled missing categorical values by replacing them with `Unknown`.
+- Verified that the cleaned dataset contains zero remaining missing values.
+- Created an `age_group` feature using `pd.cut()` with five age bands: `17-25`, `26-35`, `36-45`, `46-55` and `56+`.
+- Separated the `income` target variable from the input features.
+- Converted categorical input features into numerical dummy variables using `pd.get_dummies()` with `drop_first=True`.
+- Verified that the encoded feature matrix contains 104 numerical columns, with no remaining non-numeric columns or missing values.
+- Compared the original and cleaned datasets, including row counts, column counts, missing values and selected categorical counts.
+- Saved the cleaned dataset as `data/processed/survey_clean.csv`.
+
+**Cleaning Summary:**
+
+- Original dataset: 32,561 rows and 15 columns.
+- Cleaned dataset: 32,561 rows and 16 columns, including the engineered `age_group` feature.
+- Missing values: 4,262 non-standard missing markers (`?`) identified and handled; zero missing values remain after cleaning.
+- Encoded feature matrix: 32,561 rows and 104 numerical columns.
+- The number of unique categories remained unchanged in the compared columns because the mapped variations did not overlap with existing canonical categories in this dataset.
+
+**Output:**
+
+- Cleaned dataset: `data/processed/survey_clean.csv`
+- Data cleaning and feature engineering notebook: `notebooks/02_data_cleaning_feature_engineering.ipynb`
 
 ### Week 3 – Analyse Patterns with Grouped Statistics and a Simple Model
 
@@ -137,9 +159,9 @@ The dataset contains demographic and employment-related information used to inve
 
 ## 📈 Project Status
 
-**Current Status:** Week 1 – Explore a Survey Dataset (Completed)
+**Current Status:** Week 1 – Explore a Survey Dataset (Completed) | Week 2 – Clean Responses and Engineer Features (Completed)
 
-Dataset loading, initial inspection, categorical analysis, missing-value investigation, four visualisations, grouped statistical comparisons, education-versus-income analysis and initial findings have been completed.
+Week 1 completed dataset loading and inspection, categorical analysis, missing-value investigation, four visualisations, grouped statistical comparisons, education-versus-income analysis and initial findings. Week 2 completed categorical standardisation, missing-value handling, age-group feature engineering, categorical encoding, before-and-after comparison and export of the cleaned dataset.
 
 This repository will be updated progressively as each internship milestone is completed.
 
@@ -150,11 +172,13 @@ surveylens_public_survey_opinion_data_explorer/
 ├── app/
 ├── data/
 │   ├── processed/
+│   │   └── survey_clean.csv
 │   └── raw/
 │       └── adult.data
 ├── models/
 ├── notebooks/
-│   └── 01_exploratory_data_analysis.ipynb
+│   ├── 01_exploratory_data_analysis.ipynb
+│   └── 02_data_cleaning_feature_engineering.ipynb
 ├── plots/
 │   ├── 01_income_distribution.png
 │   ├── 02_education_distribution.png
@@ -178,4 +202,10 @@ Data Science | Data Analytics | Python | Machine Learning
 
 ---
 
-_Developed as part of the SkillMe Four-Week Remote Data Science Internship._
+## Internship
+
+This project was built during the remote [data science internship](https://www.skill-me-intern.in/internships/data-science?utm_source=github&utm_medium=readme&utm_campaign=project_readme) at [SkillMe](https://www.skill-me-intern.in/?utm_source=github&utm_medium=readme). Each weekly milestone was reviewed and approved by the SkillMe team.
+
+[![SkillMe data science internship](https://img.shields.io/static/v1?label=SkillMe&message=data%20science%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=1376)
+
+Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=1376
