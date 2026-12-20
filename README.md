@@ -170,6 +170,10 @@ The dataset contains demographic and employment-related information used to inve
 | Actual <=50K       | 4,603 |  342 |
 | Actual >50K        |   596 |  972 |
 
+**Confusion Matrix Visualisation:**
+
+![Logistic Regression Confusion Matrix](plots/05_confusion_matrix_education_income.png)
+
 **Model Interpretation:**
 
 - The model identified the <=50K class more effectively, with 93% recall, than the >50K class, with 62% recall.
@@ -233,7 +237,8 @@ surveylens_public_survey_opinion_data_explorer/
 │   ├── 01_income_distribution.png
 │   ├── 02_education_distribution.png
 │   ├── 03_age_distribution.png
-│   └── 04_education_income_heatmap.png
+│   ├── 04_education_income_heatmap.png
+│   └── 05_confusion_matrix_education_income.png
 ├── reports/
 │   └── figures/
 ├── src/
