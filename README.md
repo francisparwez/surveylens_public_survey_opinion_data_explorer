@@ -46,6 +46,7 @@ The dataset contains demographic and employment-related information used to inve
 - SciPy
 - Scikit-learn
 - Streamlit
+- Joblib
 - Jupyter Notebook
 - Git & GitHub
 
@@ -193,12 +194,47 @@ The dataset contains demographic and employment-related information used to inve
 
 ### Week 4 – Streamlit Dashboard and Write-up
 
-- Develop an interactive Streamlit dashboard.
-- Add filters for categorical variables.
-- Display dynamically updated charts and grouped statistics.
-- Integrate the trained classification model.
-- Implement interactive predictions.
-- Document the project and record a demonstration.
+**Completed:**
+
+- Created the Streamlit application in `app/streamlit_app.py` and configured a wide-layout dashboard.
+- Loaded the cleaned survey dataset from `data/processed/survey_clean.csv` and cached it using `st.cache_data`.
+- Loaded the saved Logistic Regression preprocessing and classification pipeline from `models/logistic_regression_pipeline.joblib` using `st.cache_resource`.
+- Added dataset overview metrics for total records, feature count and both income categories.
+- Implemented interactive sidebar filters for workclass, education and sex.
+- Added income distribution and income distribution across age groups charts that update according to the selected filters.
+- Displayed grouped mean statistics for age, education number, weekly working hours, capital gain and capital loss by income category.
+- Implemented CSV export of the currently filtered survey records using `st.download_button()`.
+- Displayed the Week 3 Logistic Regression evaluation metrics and the saved confusion matrix visualisation.
+- Added a concise explanation of model accuracy, precision, recall, F1-score and the difference in performance between income classes.
+- Built an interactive prediction form covering the six numerical and eight categorical model features.
+- Integrated the saved pipeline to generate predicted income categories and class probabilities from user inputs.
+- Tested the dashboard filters, filtered CSV download and income prediction workflow.
+- Added a project disclaimer explaining that predictions are educational estimates based on historical data.
+
+**Dashboard Features:**
+
+- Dataset overview: 32,561 records and 16 columns in the cleaned dataset.
+- Interactive filters: workclass, education and sex.
+- Dynamic charts: income distribution and income distribution across age groups.
+- Grouped statistics: mean values for selected numerical features by income category.
+- Model performance: accuracy 85.60%, precision 73.97%, recall 61.99% and F1-score 67.45% for the >50K class.
+- Prediction interface: accepts all 14 model input features and displays the predicted income category and estimated class probabilities.
+- Data export: downloads the records remaining after the selected filters as a CSV file.
+
+**Output:**
+
+- Streamlit dashboard: `app/streamlit_app.py`
+- Saved Logistic Regression pipeline: `models/logistic_regression_pipeline.joblib`
+- Confusion matrix visualisation: `plots/05_confusion_matrix_education_income.png`
+
+**Run the Dashboard:**
+
+Install the project dependencies and launch Streamlit from the project root:
+
+```bash
+pip install -r requirements.txt
+streamlit run app/streamlit_app.py
+```
 
 ## 📊 Expected Deliverables
 
@@ -212,23 +248,25 @@ The dataset contains demographic and employment-related information used to inve
 
 ## 📈 Project Status
 
-**Current Status:** Weeks 1–3 – Completed | Week 4 – Streamlit Dashboard and Write-up (Pending)
+**Current Status:** Weeks 1–4 – Dashboard implementation completed | Demonstration video – Pending
 
-Weeks 1–3 completed exploratory data analysis, categorical and missing-value investigation, four visualisations, data cleaning and feature engineering, grouped statistical analysis, Welch's t-tests, Logistic Regression training and model evaluation. The cleaned dataset is saved at `data/processed/survey_clean.csv`. Week 4 will focus on the interactive Streamlit dashboard and final project write-up.
+The project includes exploratory data analysis, data cleaning and feature engineering, grouped statistical analysis, Welch's t-tests, Logistic Regression training and evaluation, and an interactive Streamlit dashboard. The dashboard supports categorical filtering, dynamic charts, grouped statistics, filtered CSV downloads and income predictions using the saved model pipeline. The cleaned dataset is saved at `data/processed/survey_clean.csv`, and the trained pipeline is saved at `models/logistic_regression_pipeline.joblib`.
 
-This repository will be updated progressively as each internship milestone is completed.
+The remaining presentation task is to record the project demonstration video.
 
 ## Project Structure
 
 ```text
 surveylens_public_survey_opinion_data_explorer/
 ├── app/
+│   └── streamlit_app.py
 ├── data/
 │   ├── processed/
 │   │   └── survey_clean.csv
 │   └── raw/
 │       └── adult.data
 ├── models/
+│   └── logistic_regression_pipeline.joblib
 ├── notebooks/
 │   ├── 01_exploratory_data_analysis.ipynb
 │   ├── 02_data_cleaning_feature_engineering.ipynb
